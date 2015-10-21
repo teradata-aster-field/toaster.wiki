@@ -1,4 +1,4 @@
-To run examples please download zip [[here](wiki/downloads/baseball.zip)] and extract data and scripts it contains into a directory on your machine; then run command 
+To run examples please download zip [here](wiki/downloads/baseball.zip) [here2](https://github.com/teradata-aster-field/toaster.wiki.git/downloads/baseball.zip) and extract data and scripts it contains into a directory on your machine; then run command 
 
     load_baseball_data.sh -h your_host_name -p port -d your_db_name -U username -w password
 
