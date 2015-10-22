@@ -17,14 +17,14 @@
 # --------------------------------------
 
 
-require(toaster)
-require(ggplot2)
-require(RColorBrewer)
-require(scales)
+library(toaster)
+library(ggplot2)
+library(RColorBrewer)
+library(scales)
+library(ggthemes)
 
 close(conn)
-conn = odbcDriverConnect(connection="driver={Aster ODBC Driver};server=141.206.75.100;port=2406;database=partners2013;uid=beehive;pwd=beehive")
-conn = odbcDriverConnect(connection="driver={Aster ODBC Driver};server=10.25.98.12;port=2406;database=beehive;uid=db_superuser;pwd=asterDBA")
+conn = odbcDriverConnect(connection="driver={Aster ODBC Driver};server=...")
 
 # table summary
 pitchingInfo = getTableSummary(conn, 'pitching_enh')
@@ -134,7 +134,8 @@ battingHist = computeHistogram(conn, tableName='batting_enh', columnName='ba',
                                binsize=.01, startvalue=0.01, endvalue=0.51,
                                by='lgid', where='yearid between 2000 and 2013')
 createPopPyramid(data=battingHist, divideBy='lgid', values=c('NL','AL'),
-                 title="Batting BA Pyramid by MLB Leages", xlab='BA', ylab='Player Count')
+                 title="Batting BA Pyramid by MLB Leages", xlab='Batting Average', ylab='Player Count') +
+  theme_tufte()
 
 
 # 5. Bar charts
