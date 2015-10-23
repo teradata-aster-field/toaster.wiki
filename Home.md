@@ -18,3 +18,8 @@ Or download binary package [here](https://raw.githubusercontent.com/wiki/teradat
 
 ## Demo and Examples of using toaster
 [[Demo data set with examples|Demo and Examples]]
+
+## Developer Resources
+This project follows this development model of Git branching 
+![branching model|thumbnail](http://nvie.com/img/git-model@2x.png)
+that you can find in details [here](http://nvie.com/posts/a-successful-git-branching-model/).
