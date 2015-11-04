@@ -27,4 +27,7 @@ This project follows this development model of Git branching
 that you can find in details [here](http://nvie.com/posts/a-successful-git-branching-model/).
 
 ![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
-<sup>toAster icon is courtesy of Madison Clarke ® </sup>
+----
+<sub>toAster icon is courtesy of Madison Clarke</sub>
+
+<sub>&copy; Gregory Kanevsky 2015</sub>
