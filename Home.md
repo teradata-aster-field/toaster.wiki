@@ -3,7 +3,6 @@
   1. compute results in Aster database
   2. use results to analyze and create visualizations in R
 
-![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
 
 ## Latest version
 For the latest version you can install the toaster package from its github repository like this:
@@ -26,3 +25,6 @@ Or download binary package [here](https://raw.githubusercontent.com/wiki/teradat
 This project follows this development model of Git branching 
 ![branching model|thumbnail](http://nvie.com/img/git-model@2x.png)
 that you can find in details [here](http://nvie.com/posts/a-successful-git-branching-model/).
+
+![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
+<sup>toAster icon is courtesy of Madison Clarke ® </sup>
