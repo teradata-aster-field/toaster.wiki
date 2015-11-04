@@ -1,5 +1,4 @@
-## Welcome
-Welcome to the toaster wiki!
+# toaster: Big Data Analytics with Teradata Aster Platform
 ![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
 
 ## Latest version
