@@ -21,7 +21,7 @@ Or download binary package [here](https://raw.githubusercontent.com/wiki/teradat
 [[Demo data set with examples|Demo and Examples]]
 
 ## R Packages for Aster
-Teradata Aster offers official R package **TeradataAsterR** that integrates Aster Analytical platform with R environment. The goals and philosophy behind it and **toaster** are different and in many ways complimentary. 
+Teradata Aster offers official R package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that integrates Aster Analytical platform with R environment. The goals and philosophy behind it and **toaster** are different and in many ways complimentary. 
 
 **TeradataAsterR** strives to project Aster functionality onto R environment using Aster Virtual Objects (virtual data frame, virtual list, etc.) as an intermediary form. The goal is to minimize or eliminate all together overhead of learning and manipulating Aster database artifacts (tables, SQL, SQL/MR, etc.) by offering data scientist familiar R objects and functions.
 
