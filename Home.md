@@ -21,11 +21,11 @@ Or download binary package [here](https://raw.githubusercontent.com/wiki/teradat
 [[Demo data set with examples|Demo and Examples]]
 
 ## R Packages for Aster
-Teradata Aster offers official R package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that integrates Aster Analytical platform with R environment. The goals and philosophy behind it and **toaster** are different and in many ways complimentary. 
+Teradata offers official package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that works with Aster. The goals and philosophy behind it and **toaster** are different and in many ways are complimentary. 
 
 **TeradataAsterR** strives to project Aster functionality onto R environment using Aster Virtual Objects (virtual data frame, virtual list, etc.) as an intermediary form. The goal is to minimize or eliminate all together overhead of learning and manipulating Aster database artifacts (tables, SQL, SQL/MR, etc.) by offering data scientist familiar R objects and functions.
 
-**toaster** aims at elevating Aster functionality to higher level functions that are reusable, general and delivering immediate value. It’s not concerned with complying with R conventional objects and functions (but tries to look familiar and be compatible when it adds value and doesn't create overhead). **toaster** brings dependencies from variety of other CRAN packages embracing best of breed approach. 
+**toaster** aims at elevating Aster functionality to higher level functions that are reusable, general and delivering immediate value. It’s not about compatibility with conventional R objects and functions (but tries to look familiar if it doesn't create overhead). **toaster** brings dependencies from variety of other CRAN packages embracing best of breed approach. 
 
 It was a matter of taste (and practical choice) to use R – it could have been Python or Julia instead – and it would still contain similar set of functions albeit different syntax and conventions. Yes, and **toaster** is open-source project hosted on github so it's available for cloning, forking, pull requests, etc.
 
