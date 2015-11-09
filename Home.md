@@ -43,5 +43,3 @@ that you can find in details [here](http://nvie.com/posts/a-successful-git-branc
 ![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
 ----
 <sub>toAster icon is courtesy of Madison Clarke</sub>
-
-<sub>&copy; Gregory Kanevsky 2015</sub>
