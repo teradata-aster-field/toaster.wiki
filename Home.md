@@ -1,6 +1,5 @@
 # toaster: Big Data Analytics with Teradata Aster Platform
 [![Travis-CI Build Status](https://travis-ci.org/teradata-aster-field/toaster.svg?branch=master)](https://travis-ci.org/teradata-aster-field/toaster)
-(https://codecov.io/github/teradata-aster-field/toaster?branch=master)
 [![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/toaster)](http://cran.r-project.org/package=toaster)
 
 **toaster** aims at combining power of Aster parallel and distributed database and analytical engine with versatility of R environment and its libraries. **toaster** functions accomplish this in 2 steps:
