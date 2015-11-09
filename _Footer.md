@@ -1,0 +1,1 @@
+<sub>&copy; Gregory Kanevsky 2015</sub>
