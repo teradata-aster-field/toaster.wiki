@@ -40,6 +40,7 @@ This project follows this development model of Git branching
 ![branching model|thumbnail](http://nvie.com/img/git-model@2x.png)
 that you can find in details [here](http://nvie.com/posts/a-successful-git-branching-model/).
 
+### [Writing Tests]
 ![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
 ----
 <sub>toAster icon is courtesy of Madison Clarke</sub>
