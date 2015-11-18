@@ -65,3 +65,10 @@ Lastly, function either executes SQL in live (non-test) mode or returns SQL as a
         return(toaSqlQuery(channel, sql, stringsAsFactors=stringsAsFactors))
       }
     }
+
+## How to write test
+Each `create` function tests belong to dedicated test file. Its `context` is usually just a function name and it contains at least 2 `test_that` groups of tests: for errors and for correct SQL.
+
+When testing errors all error messages that function produce must be tested with `expect_error` tests. If function also produce warnings then they should be tested with `expect_warning`.
+
+Then SQL tests should use helper function `expect_equal_normalized` to compare SQL produce with SQL expected. Option `info` parameter is recommended to clarify which test fails.
