@@ -23,7 +23,7 @@ Thus, tests simply call function with `test=TRUE` to check generated SQL for cor
                             GROUP BY teamid, decadeid"
                           )
 
-If we look inside `computeAggregates` function then we see that its body is roughly divided into 3 parts. First it contains validations of parameters and integrity checks:
+If we look inside `computeAggregates` function we can see its body consists of 3 logical parts. First part checks and validates parameters and their integrity:
 
     computeAggregates <- function(channel, tableName, 
                               aggregates = c("COUNT(*) cnt"), 
@@ -41,8 +41,10 @@ If we look inside `computeAggregates` function then we see that its body is roug
       if (is.null(aggregates) || length(aggregates) < 1) {
           stop("Must have at least one aggregate defined.")
       }
-  
-Then, main part constructs SQL to execute:
+
+In fact, it's imperative to have tests for each error message and integrity check. 
+   
+Middle part contains main logic that constructs SQL to execute:
 
       where_clause = makeWhereClause(where)
   
@@ -57,6 +59,8 @@ Then, main part constructs SQL to execute:
                where_clause,
                " GROUP BY ", groupByList)
 
+Tests that check function for correctness are concerned with this part. 
+
 Lastly, function either executes SQL in live (non-test) mode or returns SQL as a string to test:
   
       if (test) {
@@ -65,6 +69,8 @@ Lastly, function either executes SQL in live (non-test) mode or returns SQL as a
         return(toaSqlQuery(channel, sql, stringsAsFactors=stringsAsFactors))
       }
     }
+
+There is no feasible way to construct tests for the last part within CRAN environment. 
 
 ## How to write test
 Each `create` function tests belong to dedicated test file. Its `context` is usually just a function name and it contains at least 2 `test_that` groups of tests: for errors and for correct SQL.
