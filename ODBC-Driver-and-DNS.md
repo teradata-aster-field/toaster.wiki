@@ -1,8 +1,8 @@
 **toaster** requires Aster database ODBC driver installed. You can download it [here](https://downloads.teradata.com/download/aster/client-tools) for all major platforms and follow instructions for installing it. This is how installed ODBC Driver for Aster looks in Windows:
-![ODBC Aster Driver|thumbnail](wiki/images/aster-odbc-driver2.png)
+![ODBC Aster Driver|thumbnail](../wiki/images/aster-odbc-driver2.png)
 
 For each database define a separate ODBC data source:
-![ODBC System DSN|thumbnail](wiki/images/aster-system-dsn2.png)
+![ODBC System DSN|thumbnail](../wiki/images/aster-system-dsn2.png)
 
 **toaster** depends on package **RODBC** and uses its connection object to access Aster database:
 
