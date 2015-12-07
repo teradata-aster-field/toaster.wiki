@@ -7,7 +7,11 @@
   2. use results to analyze and create visualizations in R
 
 ## Getting Started
-For the latest version you can install the toaster package from its github repository like this:
+The latest released version of **toaster** is available from CRAN [here](https://cran.r-project.org/web/packages/toaster/index.html). Install this version in R with:
+
+    install.packages("toaster")
+
+For the latest version of the package from its github repository use commands:
 
     ## install devtools, if you don’t already have the package
     install.packages(‘devtools’)
@@ -15,10 +19,13 @@ For the latest version you can install the toaster package from its github repos
     ## install toaster from github
     install_github(‘teradata-aster-field/toaster’)
 
-    ## load toaster (in scripts, console, etc)
+In R to use the package functions without name prefix like *toaster::* first run command
+
+    ## load the namespace of toaster and attach it on the search list
     library(toaster)
 
-Or download binary package [here](https://raw.githubusercontent.com/wiki/teradata-aster-field/toaster/downloads/toaster_0.3.1-1.zip). It’s temporarily not available on CRAN.
+## ODBC Driver
+[[ODBC Driver and DNS]]
 
 ## Demo and Examples of using toaster
 [[Demo data set with examples|Demo and Examples]]
