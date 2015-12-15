@@ -111,3 +111,11 @@ Result object `km.demo` is compatible with `stats::kmeans` that returns an objec
 >   .. ..- attr(*, "names")= chr [1:5] "user.self" "sys.self" "elapsed" "user.child" ...
 
 >  - attr(*, "class")= chr [1:2] "toakmeans" "kmeans"        
+
+### Visualize k-means cluster centroids
+Using line graph:
+
+Group by clusters                            | Group by variables
+-------------------------------------------- | ---------------------------------------------------------------
+`createCentroidPlot(km.demo, format="line")` | `createCentroidPlot(km.demo, format="line", groupByCluster=FALSE)`
+Content Cell                                 | Content Cell
