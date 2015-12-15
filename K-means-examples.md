@@ -118,4 +118,4 @@ Using line graph:
 Group by clusters                            | Group by variables
 -------------------------------------------- | ---------------------------------------------------------------
 `createCentroidPlot(km.demo, format="line")` | `createCentroidPlot(km.demo, format="line", groupByCluster=FALSE)`
-![centroids by clusters](/wiki/images/centroidplot-line-group-by-cluster.png)| ![centroids by clusters](/wiki/images/centroidplot-line-group-by-variable.png)
+![centroids by clusters](../wiki/images/centroidplot-line-group-by-cluster.png)| ![centroids by clusters](../wiki/images/centroidplot-line-group-by-variable.png)
