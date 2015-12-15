@@ -7,6 +7,7 @@ Have your Aster login configured with the following permissions:
 
 ### Run k-means
 Given table **batting_enh** of batting statistic cluster batters by their **g, r, h,** and **ab** stats:
+
     km.demo = computeKmeans(conn, "batting_enh", centers=3, include=c('g','r','h','ab'), iterMax = 25,
                             aggregates = c("COUNT(*) cnt", "AVG(g) avg_g", "AVG(r) avg_r", "AVG(h) avg_h",
                                            "AVG(ab) avg_ab", "AVG(ba) ba", "AVG(slg) slg", "AVG(ta) ta"),
