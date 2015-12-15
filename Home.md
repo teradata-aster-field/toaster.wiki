@@ -28,7 +28,9 @@ In R to use the package functions without name prefix like *toaster::* first run
 [[ODBC Driver and DNS]]
 
 ## Demo and Examples of using toaster
-[[Demo data set with examples|Demo and Examples]]
+[[Demo data sets to run examples|Demo and Examples]]
+
+[[K-means with Aster and toaster|K-means examples]]
 
 ## R Packages for Aster
 Teradata offers official package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that works with Aster. The goals and philosophy behind it and **toaster** are different and in many ways are complimentary. 
