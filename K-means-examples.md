@@ -38,7 +38,7 @@ Result object `km.demo` is compatible with `stats::kmeans` that returns an objec
 >  [8] "iter"              "ifault"            "scale"             "aggregates"        "tableName"         "columns"           "scaledTableName"  
 > [15] "centroidTableName" "id"                "idAlias"           "whereClause"       "time"     
 
-But it actually carries more elements and is also of class `toakmeans`:
+`computeKmeans` result actually carries more elements being of class `toakmeans`:
 > \> str(km.demo)
 
 > List of 19
