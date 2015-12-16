@@ -181,3 +181,5 @@ where we sample roughly 50% of data and save them into already existing `toakmea
     ggplot(data) +
       geom_line(aes(K, totwithinss)) + geom_point(aes(K, totwithinss)) + 
       scale_x_continuous(breaks=seq(0,N,2)) + theme_tufte()
+
+![total within cluster sum of squares](../wiki/images/total-within-ss-elbow.png)
