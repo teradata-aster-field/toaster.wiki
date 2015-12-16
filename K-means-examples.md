@@ -1,8 +1,7 @@
 ## Pre-requisites
-Before running examples have [[baseball database|Demo and Examples]] loaded in Aster database.
-Have your Aster login configured with the following permissions:
+Before running examples have [[baseball dataset|Demo and Examples]] loaded in Aster database and check that your Aster login has following permissions:
   * read/write access
-  * execute on SQL/MR functions (including Aster Analytics Foundation installed)
+  * execute on SQL/MR functions (including Aster Analytics Foundation 6.10 or later installed)
   * create and drop analytical and fact tables
 
 ## k-means Clustering
