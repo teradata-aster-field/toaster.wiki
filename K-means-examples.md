@@ -216,7 +216,7 @@ ggplot(data) +
 
 ![silhouette value](../wiki/images/silhouette-value.png)
 
-Finally, **toaster** saves silhouette distributions (profiles) for each cluster with the result with ability to visulaize silhouette profiles next:
+Finally, **toaster** saves silhouette profiles (distributions) of clusters with the result and offers visualization function for silhouette profiles:
 
     km.demo = computeSilhouette(conn, km.demo)
 
