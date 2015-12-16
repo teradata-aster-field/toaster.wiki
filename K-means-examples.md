@@ -124,21 +124,21 @@ Using bar plots:
 
 Group by clusters                            | Group by variables
 -------------------------------------------- | ---------------------------------------------------------------
-`createCentroidPlot(km, format="bar")`       | `createCentroidPlot(km, format="bar", groupByCluster=FALSE)`
+`createCentroidPlot(km.demo, format="bar")`       | `createCentroidPlot(km.demo, format="bar", groupByCluster=FALSE)`
 ![bar plot by clusters](../wiki/images/centroidplot-bar-group-by-cluster.png)| ![bar plot by variables](../wiki/images/centroidplot-bar-group-by-variable.png)
 
 Using dodged bar plots:
 
 Group by clusters                            | Group by variables
 -------------------------------------------- | ---------------------------------------------------------------
-`createCentroidPlot(km, format="bar_dodge")`       | `createCentroidPlot(km, format="bar_dodge", groupByCluster=FALSE)`
+`createCentroidPlot(km.demo, format="bar_dodge")`       | `createCentroidPlot(km.demo, format="bar_dodge", groupByCluster=FALSE)`
 ![bar plot by clusters](../wiki/images/centroidplot-bar-dodge-group-by-cluster.png)| ![bar plot by variables](../wiki/images/centroidplot-bar-dodge-group-by-variable.png)
 
 Using heatmaps:
 
 Heatmap                            | Heatmap with coordinate flip
 -------------------------------------------- | ---------------------------------------------------------------
-`createCentroidPlot(km, format="heatmap")`       | `createCentroidPlot(km, format="heatmap", coordFlip = TRUE)`
+`createCentroidPlot(km.demo, format="heatmap")`       | `createCentroidPlot(km.demo, format="heatmap", coordFlip = TRUE)`
 ![bar plot by clusters](../wiki/images/centroidplot-heatmap.png)| ![bar plot by variables](../wiki/images/centroidplot-heatmap-coordflip.png)
 
 ### Visualize Cluster Properties
@@ -146,5 +146,15 @@ Clusters have properties associated with them, the least, element counts. Use pa
 
 Color by clusters                            | Color by properties
 -------------------------------------------- | ---------------------------------------------------------------
-`createClusterPlot(km)`       | `createClusterPlot(km, colorByCluster = FALSE)`
+`createClusterPlot(km.demo)`       | `createClusterPlot(km.demo, colorByCluster = FALSE)`
 ![bar plot by clusters](../wiki/images/cluster-properties-by-cluster.png)| ![bar plot by variables](../wiki/images/cluster-properties-by-property.png)
+
+### Visualize Clustering Structure
+**toaster** lets sample Aster table data clustered with k-means to visualize distributions and structure of clusters for every variable and each combination of variable pairs. To accomplish this sample clustered data with `computeClusterSample` function:
+
+    km.demo = computeClusterSample(conn, km.demo, '0.5')
+
+where we sample roughly 50% of data and save them into already existing `toakmeans` object. Then, we visualize sampled clustered data with `createClusterPairsPlot`:
+
+
+
