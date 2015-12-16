@@ -2,7 +2,7 @@
 [![Travis-CI Build Status](https://travis-ci.org/teradata-aster-field/toaster.svg?branch=master)](https://travis-ci.org/teradata-aster-field/toaster)
 [![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/toaster)](http://cran.r-project.org/package=toaster)
 
-**toaster** aims at combining power of Aster parallel and distributed database and analytical engine with versatility of R environment and its libraries. **toaster** functions accomplish this in 2 steps:
+**toaster** aims at combining power of [Aster parallel and distributed database and analytical engine](http://www.teradata.com/Teradata-Aster/overview/) with versatility of R. **toaster** functions accomplish this in 2 steps:
   1. compute results in Aster database
   2. use results to analyze and create visualizations in R
 
