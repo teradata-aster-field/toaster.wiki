@@ -133,3 +133,10 @@ Group by clusters                            | Group by variables
 -------------------------------------------- | ---------------------------------------------------------------
 `createCentroidPlot(km, format="bar_dodge")`       | `createCentroidPlot(km, format="bar_dodge", groupByCluster=FALSE)`
 ![bar plot by clusters](../wiki/images/centroidplot-bar-dodge-group-by-cluster.png)| ![bar plot by variables](../wiki/images/centroidplot-bar-dodge-group-by-variable.png)
+
+Using heatmaps:
+
+Heatmap                            | Heatmap with coordinate flip
+-------------------------------------------- | ---------------------------------------------------------------
+`createCentroidPlot(km, format="heatmap")`       | `createCentroidPlot(km, format="heatmap", coordFlip = TRUE)`
+![bar plot by clusters](../wiki/images/centroidplot-heatmap.png)| ![bar plot by variables](../wiki/images/centroidplot-heatmap-coordflip.png)
