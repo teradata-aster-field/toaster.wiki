@@ -1,6 +1,7 @@
 # toaster: Big Data Analytics with Teradata Aster Platform
 [![Travis-CI Build Status](https://travis-ci.org/teradata-aster-field/toaster.svg?branch=master)](https://travis-ci.org/teradata-aster-field/toaster)
 [![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/toaster)](http://cran.r-project.org/package=toaster)
+![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke-compact.jpg)
 
 **toaster** aims at combining power of [Aster parallel and distributed database and analytical engine](http://www.teradata.com/Teradata-Aster/overview/) with versatility of R. **toaster** functions accomplish this in 2 steps:
   1. compute results in Aster database
@@ -60,7 +61,5 @@ Every `compute` function belongs to its own file. Sometimes such file contains a
 
 ### Writing Tests
 [[Testing Guidelines and Examples]]
-
-![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke.jpg)
 ----
 <sub>toAster icon is courtesy of Madison Clarke</sub>
