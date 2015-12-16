@@ -154,7 +154,7 @@ Color by clusters                            | Color by properties
 
     km.demo = computeClusterSample(conn, km.demo, '0.5')
 
-where we sample roughly 50% of data and save them into already existing `toakmeans` object. Then, we visualize sampled clustered data with `createClusterPairsPlot`:
+where we sample roughly 50% of data and save them into already existing `toakmeans` object `km.demo`. Then, we visualize sampled clustered data with `createClusterPairsPlot`:
 
-
+![cluster pairs plot](../wiki/images/cluster-pairs-plot.png)
 
