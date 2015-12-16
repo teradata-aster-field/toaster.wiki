@@ -140,3 +140,11 @@ Heatmap                            | Heatmap with coordinate flip
 -------------------------------------------- | ---------------------------------------------------------------
 `createCentroidPlot(km, format="heatmap")`       | `createCentroidPlot(km, format="heatmap", coordFlip = TRUE)`
 ![bar plot by clusters](../wiki/images/centroidplot-heatmap.png)| ![bar plot by variables](../wiki/images/centroidplot-heatmap-coordflip.png)
+
+### Visualize Cluster Properties
+Clusters have properties associated with them, the least, element counts. Use parameter `aggregates` in function `computeKmeans` to define arbitrary aggregates (properties) computed over each cluster (e.g. `COUNT(*) cnt` defines cluster element counts). Visualize cluster properties with `createClusterPlot`:
+
+Color by clusters                            | Color by properties
+-------------------------------------------- | ---------------------------------------------------------------
+`createClusterPlot(km)`       | `createClusterPlot(km, colorByCluster = FALSE)`
+![bar plot by clusters](../wiki/images/cluster-properties-by-cluster.png)| ![bar plot by variables](../wiki/images/cluster-properties-by-property.png)
