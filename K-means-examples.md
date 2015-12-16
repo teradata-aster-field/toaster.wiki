@@ -183,3 +183,30 @@ where we sample roughly 50% of data and save them into already existing `toakmea
       scale_x_continuous(breaks=seq(0,N,2)) + theme_tufte()
 
 ![total within cluster sum of squares](../wiki/images/total-within-ss-elbow.png)
+
+### Average Silhouette
+Another method of measuring the quality of clustering is the [silhouette method](https://en.wikipedia.org/wiki/Silhouette_(clustering)). Briefly, it introduces a metric called silhouette defined on each observation and is a function of clusters. Then the average silhouette over all observations of the entire dataset is a measure of how appropriately the data has been clustered. Note that silhouette takes values between -1 and 1 proportional to the quality of clustering.
+
+**toaster** offers function *computeSilhouette* that calculates silhouette values on each observation and optionally saves results in Aster database table. It also returns values of silhouette and its distribution across each cluster (using histogram function in Aster):
+
+    N = 10
+    results = vector("list", N)
+    for(i in 1:N) {
+       results[[i]] = computeKmeans(conn, "batting_enh", centers=i, include=c('g','r','h','ab'), 
+                               iterMax = 1000, threshold=0.1, 
+                               id="playerid || '-' || teamid || '-' || yearid", 
+                               scaledTableName='kmeans_demo_scaled', centroidTableName='kmeans_demo_centroids',
+                               schema='public', where="yearid > 2000")
+
+       results[[i]]=computeSilhouette(conn, results[[i]], silhouetteTableName = "public.kmeans_demo_sil", drop=FALSE)
+    }
+ 
+    results = results[2:9]
+    data = data.frame(K = as.integer(unlist(sapply(results, FUN=function(x) nrow(x$centers)))),
+                  silvalue = unlist(sapply(results, FUN=function(x) x$sil$valie)))
+    ggplot(data) +
+    geom_line(aes(K, silvalue), color="red") + geom_point(aes(K, silvalue), color="red") +
+    labs(title="Optimal Number of Clusters", x="K", y="Total Silhouette Value") +
+    scale_x_continuous(breaks=seq(0,N,2)) + theme_tufte()
+  
+![silhouette value](../wiki/images/silhouette-value.png)
