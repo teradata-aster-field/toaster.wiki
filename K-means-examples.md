@@ -1,4 +1,4 @@
-## Before Running Examples
+## Before Using K-means Functions
 ### Pre-requisites
 Before running examples have [[baseball dataset|Demo and Examples]] loaded in Aster database and check that your Aster login has following permissions:
   * read/write access
