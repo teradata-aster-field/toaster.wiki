@@ -1,8 +1,16 @@
-## Pre-requisites
+## Before Running Examples
+### Pre-requisites
 Before running examples have [[baseball dataset|Demo and Examples]] loaded in Aster database and check that your Aster login has following permissions:
   * read/write access
   * execute on SQL/MR functions (including Aster Analytics Foundation 6.10 or later installed)
   * create and drop analytical and fact tables
+
+### Side-effects
+k-means functions `computeKmeans` and `computeSilhouette` are not like the rest of compute functions in **toaster**: they may have side-effects. Special care must be taken when two or more people using them especially in case when they use the same script (code). But if you know this and understand how they work then you can always avoid conflicts and unexpected behavior.
+
+Things to remember:
+* `computeKmeans` always creates new tables `scaledTableName` and `centroidTableName`. Their names are either passed via these parameters or generated automatically by the function. In latter case no conflict with other users is possible but these tables will live in Aster until taken care of.
+* `computeSilhouette` always creates new table `silhouetteTableName`. The same rules as in `computeKmeans` apply here but you can also use parameter `drop=TRUE` to remove the table at the end (default behavior).
 
 ## k-means Clustering
 ### Running k-means
