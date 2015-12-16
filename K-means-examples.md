@@ -113,9 +113,23 @@ Result object `km.demo` is compatible with `stats::kmeans` that returns an objec
 >  - attr(*, "class")= chr [1:2] "toakmeans" "kmeans"        
 
 ### Visualize k-means cluster centroids
-Using line graph:
+Using line plots:
 
 Group by clusters                            | Group by variables
 -------------------------------------------- | ---------------------------------------------------------------
 `createCentroidPlot(km.demo, format="line")` | `createCentroidPlot(km.demo, format="line", groupByCluster=FALSE)`
-![centroids by clusters](../wiki/images/centroidplot-line-group-by-cluster.png)| ![centroids by clusters](../wiki/images/centroidplot-line-group-by-variable.png)
+![line plot by clusters](../wiki/images/centroidplot-line-group-by-cluster.png)| ![line plot by variables](../wiki/images/centroidplot-line-group-by-variable.png)
+
+Using bar plots:
+
+Group by clusters                            | Group by variables
+-------------------------------------------- | ---------------------------------------------------------------
+`createCentroidPlot(km, format="bar")`       | `createCentroidPlot(km, format="bar", groupByCluster=FALSE)`
+![bar plot by clusters](../wiki/images/centroidplot-bar-group-by-cluster.png)| ![bar plot by variables](../wiki/images/centroidplot-bar-group-by-variable.png)
+
+Using dodged bar plots:
+
+Group by clusters                            | Group by variables
+-------------------------------------------- | ---------------------------------------------------------------
+`createCentroidPlot(km, format="bar_dodge")`       | `createCentroidPlot(km, format="bar_dodge", groupByCluster=FALSE)`
+![bar plot by clusters](../wiki/images/centroidplot-bar-dodge-group-by-cluster.png)| ![bar plot by variables](../wiki/images/centroidplot-bar-dodge-group-by-variable.png)
