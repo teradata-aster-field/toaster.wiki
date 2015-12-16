@@ -210,3 +210,11 @@ Another method of measuring the quality of clustering is the [silhouette method]
     scale_x_continuous(breaks=seq(0,N,2)) + theme_tufte()
   
 ![silhouette value](../wiki/images/silhouette-value.png)
+
+Finally, **toaster** saves silhouette distributions (profiles) for each cluster with the result with ability to visulaize silhouette profiles next:
+
+    km.demo = computeSilhouette(conn, km.demo)
+
+    createSilhouetteProfile(km.demo)
+
+![silhouette value](../wiki/images/silhouette-profile.png)
