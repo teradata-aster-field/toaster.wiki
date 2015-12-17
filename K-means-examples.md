@@ -6,11 +6,12 @@ Before running examples have [[baseball dataset|Demo and Examples]] loaded in As
   * create and drop analytical and fact tables
 
 ### Side-effects
-k-means functions `computeKmeans` and `computeSilhouette` are not like the rest of compute functions in **toaster**: they may have side-effects. Special care must be taken when two or more people using them especially in case when they use the same script (code). But if you know this and understand how they work then you can always avoid conflicts and unexpected behavior.
+k-means functions `computeKmeans` and `computeSilhouette` are not like the rest of compute functions in **toaster**: they may have side-effects. Special care must be taken when two or more people using them especially in case when they use the same script (code). But if you know and understand how functions work then avoiding conflicts is always possible.
 
 Things to remember:
-* `computeKmeans` always creates new tables `scaledTableName` and `centroidTableName`. Their names are either passed via these parameters or generated automatically by the function. In latter case no conflict with other users is possible but these tables will live in Aster until taken care of.
-* `computeSilhouette` always creates new table `silhouetteTableName`. The same rules as in `computeKmeans` apply here but you can also use parameter `drop=TRUE` to remove the table at the end (default behavior).
+* `computeKmeans` always creates new tables `scaledTableName` and `centroidTableName`. Their names are either passed via these parameters or generated automatically by the function. In latter case no conflict with other users is possible but the tables continue to live in Aster until taken care of.
+* `computeSilhouette` always creates new table `silhouetteTableName`. The same rules as in `computeKmeans` apply here with additional option of removing the table at the end by setting parameter `drop=TRUE` (default behavior).
+* Simply don't use the table name parameters to eliminate chance of conflict with other **toaster** users. But remember to clean up eventually. If calls to `computeKmeans` fail with SQL errors pointing to missing tables then you experience the problem most likely.
 
 ## k-means Clustering
 ### Running k-means
