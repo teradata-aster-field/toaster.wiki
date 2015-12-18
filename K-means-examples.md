@@ -232,3 +232,9 @@ Finally, **toaster** saves silhouette profiles (distributions) of clusters with 
     createSilhouetteProfile(km.demo)
 
 ![silhouette value](../wiki/images/silhouette-profile.png)
+
+## References
+1. [K-means clustering R Function](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html)
+1. Teradata Aster [Analytics: kmeans](https://aster-community.teradata.com/docs/DOC-1538)
+1. [Silhouette (clustering)](https://en.wikipedia.org/wiki/Silhouette_(clustering))
+1. [Six methods for determining an optimal k value for k-means analysis](http://stackoverflow.com/a/15376462/1036500) - Answer on stackoverflow containing R code for several methods of computing an optimal value of k for k-means cluster analysis
