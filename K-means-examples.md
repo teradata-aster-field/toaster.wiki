@@ -233,6 +233,8 @@ Finally, **toaster** saves silhouette profiles (distributions) of clusters with 
 
 ![silhouette value](../wiki/images/silhouette-profile.png)
 
+Note that commonly silhouette visuals plot actual silhouette values for each cluster. But since **toaster** works with big data datasets we chose histogram of silhouette values per cluster instead.
+
 ## References
 1. [K-means clustering R Function](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html)
 1. Teradata Aster [Analytics: kmeans](https://aster-community.teradata.com/docs/DOC-1538)
