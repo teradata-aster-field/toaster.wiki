@@ -34,7 +34,9 @@ In R to use the package functions without name prefix like *toaster::* first run
 [[K-means with Aster and toaster|K-means examples]]
 
 ### RPubs
+
 [K-means with toaster](http://rpubs.com/grigory/toaster-kmeans)
+
 [Aster Graphs with toaster](http://rpubs.com/grigory/graphs)
 
 ## R Packages for Aster
