@@ -33,6 +33,10 @@ In R to use the package functions without name prefix like *toaster::* first run
 
 [[K-means with Aster and toaster|K-means examples]]
 
+### RPubs
+[K-means with toaster](http://rpubs.com/grigory/toaster-kmeans)
+[Aster Graphs with toaster](http://rpubs.com/grigory/graphs)
+
 ## R Packages for Aster
 Teradata offers official package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that works with Aster. The goals and philosophy behind it and **toaster** are different and in many ways are complimentary. 
 
