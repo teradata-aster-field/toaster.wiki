@@ -33,7 +33,7 @@ In R to use the package functions without name prefix like *toaster::* first run
 
 [[K-means with Aster and toaster|K-means examples]]
 
-[[Fast Track to Aster Graph Database with R and toaster|Fast Track to Aster Graphs]
+[[Fast Track to Aster Graph Database with R and toaster|Fast Track to Aster Graphs]]
 
 ### RPubs
 
