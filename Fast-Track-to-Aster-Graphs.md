@@ -1,12 +1,44 @@
-[Aster Database](http://www.teradata.com/Teradata-Aster-Database/) includes powerful [graph engine](http://www.teradata.com/SQL-GR-Engine/) (SQL-GR) designed to perform large-scale analysis on distributed data representing graph (or network) structures. This data still lives in Aster database and, hence, is also available for processing using SQL and SQL-MR functions. Combined with SQL-GR that makes it a powerful combination for the best of breed approach to solving analytical problems on network-like big data.
+[Aster Database](http://www.teradata.com/Teradata-Aster-Database/) includes a native [graph processing engine (SQL-GR)](http://www.teradata.com/SQL-GR-Engine/) designed to perform large-scale graph analysis on distributed graph (or network) structures. This data still lives in Aster database and, hence, is also available for processing with SQL and SQL-MR functions. In combination with SQL-GR it makes Aster a powerful platform for the best of breed approach to solving analytical problems on graphs and other network-like big data.
+
+Aster SQL-GR functions offer wide range of graph analytics including analysis, discovery, and navigation. The names of the functions though sometimes look like a Wikipedia page on graph theory, which makes it harder answering questions like these:
+*    What is the average shortest path within network and how these values are distributed?
+*    What are the most prominent nodes of the network?
+*    What are relationships between all neighbors of a certain node?
+*    How are the certain nodes related to each other?
+
+Below we demonstrate a novel approach to analyzing and working with graphs in Aster using R and **toaster** (version 0.5.1 or later) and show how to answer the questions like above not just simpler - but more natural.
+
+### Graph Object
+Teradata Aster is relational data store utilizing relational tables for all data structures. By convention, any graph in Aster is represented using two tables:
+*   the vertices table must contain unique vertex key and optional columns with vertex attributes
+*   the edges table must contain source and target columns (as foreign keys to the vertices table) and optional columns with edge attributes
+
+Accordingly to this convention every SQL-GR function expects at minimum the following:
+ * the vertex table, view or SQL query with the vertex key
+ * the edges table, view or SQL query with target and source keys
+ * if graph is directed or not
+ * if edges have weight attribute
+
+To simplify and streamline graph operations **toaster** introduces specialized graph object _toagraph_ in R. The _toagraph_ object encapsulates all information about graph in Aster without requiring database connection when created. In essence, it holds all metadata necessary to call up any of Aster SQL-GR functions, so every **toaster** graph function will rely on it. _toagraph_ contains the following metadata:
+* _vertices_ the name of table or view, or SQL query representing the vertices
+* _edges_ the name of table or view, or SQL query representing the edges
+* _directed_ logical flag indicating if graph is directed or not
+* _key_ the name of a unique column (key) in the vertex table or query
+* _source_ the name of a source column in the edge table or query
+* _target_ the name of a target column in the edge table or query
+* _vertexAttrnames_ vector with the names of vertex attributes (optional)
+* _edgeAttrnames_ vector with the names of edge attributes (optional)
+* _vertexWhere_ a SQL expression to filter vertices inside WHERE clause (optional)
+* _edgeWhere_ a SQL expression to filter edges inside WHERE clause (optional)
+
+### **toaster** Graph Functions
+Designed around concrete questions about graphs and by convention starting with verb _compute_  the 4 **toaster** graph functions are (as of version 0.5.1 that introduced graph features):
+* _computeGraph_: materializes Aster graph or its subgraph as a _network_ object in R (for more about **network** package see [here](https://cran.r-project.org/web/packages/network/vignettes/networkVignette.pdf))
+* _computeEgoGraph_: finds and materializes the neighborhoods of given order for a set of vertices.
+* _computeGraphHistogram_: finds distributions of various graph metrics, such as shortest path, degree, centrality measures, etc.
+* _computeGraphMetric_: finds top vertices ranked by the graph metrics (degree, clustering, centrality measures, etc.)
+
+### Examples
+We will use [[Dallas Open data set|Demo and Examples#dallas-open-data-dataset]] that includes police graph and define it using toaster toagraph object:
 
  
-
-Indeed, Aster SQL-GR analytical functions offer wide range of specialized functionality including graph analysis, discovery, and navigation. The function names may look like Wikipedia pages on graph theory, which does not help when faced with answering questions worded like these :
-
-    What is the average shortest path within network and how these values are distributed?
-    What are the most prominent nodes of the network?
-    What are relationships between all neighbors for a certain node?
-    How are the certain nodes related to each other?
-
-In this article we demonstrate, without discounting SQL scripting with SQL-GR functions, a novel approach to working with Aster graphs - using R and open-source package toaster (version 0.5.1 or later) that makes answering questions like above not just simpler - but natural.
