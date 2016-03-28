@@ -60,5 +60,60 @@ createHistogram(hshortestpathPolice,
                 xlab = "Distance", ylab = "Count",
                 themeExtra = theme(axis.text.x = element_text(angle = 0)))
 ```
+
 which yields this distribution:
-![line plot by clusters](../wiki/images/Dallas-police-shortest-path-dist.png)
+
+![police graph shortest path length distribution](../wiki/images/Dallas-police-shortest-path-dist.png)
+
+### What are the most prominent officers based on police graph?
+The question doesn't have a singular answer since "most prominent" doesn't have a singular definition in graph theory. There are different metrics that may answer the question, in particular, various [centrality](https://en.wikipedia.org/wiki/Centrality) measures in graphs. Aster has functions for many of them, but with **toaster** we can retrieve top vertices for any graph metric using _computeGraphMetric_. For example, [betweenness](https://en.wikipedia.org/wiki/Betweenness_centrality) indicates node's centrality in a network and so if by "prominent" we mean "central" then 30 most central officers are:
+```r
+topbetweenness = computeGraphMetric(conn, policeGraphUn, type='betweenness', top=30)
+
+createTopMetricPlot(topbetweenness, 'betweenness', ylab='Betweenness', 
+                    title='Top 30 Officers (Betweenness)')
+```
+
+![top officers by betweenness](../wiki/images/top-officers-by-betweenness.png)
+
+### What are relationships between all neighbors for a certain officer?
+Though there is no function for this in Aster it has all necessary parts to answer it. And with **toaster** function _computeEgoGraph_ the assembly is not required - it was designed to build neighborhoods (ego-graphs) of given order in Aster and materialize results as [subgraphs](https://en.wikipedia.org/wiki/Glossary_of_graph_theory#subgraph) in R. Below we find the officer of the highest vertex degree (actually we find top 50 but use only the 3 highest officers to run faster) and materialize their ego-graphs of 2d order (that includes every vertex within distance of 2 and all edges between them):
+```r
+library(network)
+library(GGally)
+
+# find top 50 officers their graph degree
+topDegree = computeGraphMetric(conn, policeGraphUn, type="degree", top=50)
+
+# compute ego-graphs of order 2 for top 3
+topDegreeEgo = computeEgoGraph(conn, policeGraphUn, ego=as.list(as.character(topDegree$key[1:3])), order=2)
+
+firstEgoGraph = topDegreeEgo[[1]]
+
+# assign red color to the ego officer
+firstEgoGraph %v% "color" = 
+  ifelse(get.vertex.attribute(firstEgoGraph, "vertex.names") == as.character(topDegree$key[[1]]), "red", "grey")
+
+# show resulting subgraph
+ggnet2(firstEgoGraph, node.label="vertex.names", node.size="offense_count", node.color="color", legend.position="none")
+```
+
+![top degree officer ego graph](../wiki/images/egograph-topdegree-officer.png)
+
+### How are certain officers related to each other?
+
+This question can usually be reduced to a problem of extracting a subgraph with given vertices. Versatility of _computeGraph_ function makes it perfect fit to find subgraphs in Aster - in this example subgraph contains only officers having a letter in their name (key):
+```r
+subGraphOfficerLetters = computeGraph(conn, policeGraphUn,  
+                    v = "SELECT officer FROM dallaspolice_officer_vertices WHERE officer ~ '[A-Z].*'")
+
+# assign colors using 1st character of officer key
+subGraphOfficerLetters %v% "color" = 
+  substr(get.vertex.attribute(subGraphOfficerLetters, "vertex.names"), 1, 1)
+
+GGally::ggnet2(subGraphOfficerLetters, node.label="vertex.names", label.size=3,
+               node.size="offense_count", size.cut=TRUE, node.color="color",
+               palette = "Set2", legend.position="none")
+```
+
+![officers with letter subgraph](../wiki/images/officers-with-letter-subgraph.png)
