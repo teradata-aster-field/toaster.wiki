@@ -34,11 +34,31 @@ To simplify and streamline graph operations **toaster** introduces specialized g
 ### **toaster** Graph Functions
 Designed around concrete questions about graphs and by convention starting with verb _compute_  the 4 **toaster** graph functions are (as of version 0.5.1 that introduced graph features):
 * _computeGraph_: materializes Aster graph or its subgraph as a _network_ object in R (for more about **network** package see [here](https://cran.r-project.org/web/packages/network/vignettes/networkVignette.pdf))
-* _computeEgoGraph_: finds and materializes the neighborhoods of given order for a set of vertices.
+* _computeEgoGraph_: finds and materializes the neighborhoods of given order for each of given vertices.
 * _computeGraphHistogram_: finds distributions of various graph metrics, such as shortest path, degree, centrality measures, etc.
-* _computeGraphMetric_: finds top vertices ranked by the graph metrics (degree, clustering, centrality measures, etc.)
+* _computeGraphMetric_: finds top vertices (or all of them) ranked by the graph metrics (degree, clustering, centrality measures, etc.)
 
 ### Examples
-We will use [[Dallas Open data set|Demo and Examples#dallas-open-data-dataset]] that includes police graph and define it using toaster toagraph object:
+In our examples we use [[Dallas Open data set|Demo and Examples#dallas-open-data-dataset]] that includes the graph of police officers. The edges between them were derived from the market basket analysis on police offense reports, where each report has up to two officers assigned to it. We will use the graph in all examples just by defining once this _toagraph_ object:
+```r
+policeGraphUn = toaGraph(vertices = "dallaspolice_officer_vertices", 
+                         edges = "dallaspolice_officer_edges_un", 
+                         directed = FALSE,
+                         key = "officer", source = "officer1", target = "officer2", 
+                         vertexAttrnames = c("offense_count"),
+                         edgeAttrnames = c("weight"))
+```
+Next, we answer the questions above about this graph. To run examples in R you will need to install **toaster** and also use functions from the packages **network** and **GGally** (installed as dependencies with **toaster**).
 
- 
+### What is the average shortest path for police graph and how the shortest path values are distributed?
+This is famous [Six degree of separation](https://en.wikipedia.org/wiki/Six_degrees_of_separation) concept (or [Six Degree of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon)) that introduces [Small World](https://en.wikipedia.org/wiki/Small-world_experiment) graphs in social networks. _computeGraphHistogram_ computes distributions over graph metrics, in particular, for the shortest paths calculated between all connected vertices. Then function createHistogram shows that police graph is indeed a small world network:
+```r
+hshortestpathPolice = computeGraphHistogram(conn, policeGraphUn, type='shortestpath',
+                                numbins = 10)
+createHistogram(hshortestpathPolice, 
+                title = "Dallas Police Shortest Path Distribution", 
+                xlab = "Distance", ylab = "Count",
+                themeExtra = theme(axis.text.x = element_text(angle = 0)))
+```
+which yields this distribution:
+![line plot by clusters](../wiki/images/Dallas-police-shortest-path-dist.png)
