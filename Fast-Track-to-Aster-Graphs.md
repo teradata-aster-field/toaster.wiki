@@ -1,6 +1,7 @@
 [Aster Database](http://www.teradata.com/Teradata-Aster-Database/) includes a native [graph processing engine (SQL-GR)](http://www.teradata.com/SQL-GR-Engine/) designed to perform large-scale graph analysis on distributed graph (or network) structures. This data still lives in Aster database and, hence, is also available for processing with SQL and SQL-MR functions. In combination with SQL-GR it makes Aster a powerful platform for the best of breed approach to solving analytical problems on graphs and other network-like big data.
 
 Aster SQL-GR functions offer wide range of graph analytics including analysis, discovery, and navigation. The names of the functions though sometimes look like a Wikipedia page on graph theory, which makes it harder answering questions like these:
+*    How does the network look overall?
 *    What is the average shortest path within network and how these values are distributed?
 *    What are the most prominent nodes of the network?
 *    What are relationships between all neighbors of a certain node?
@@ -49,6 +50,20 @@ policeGraphUn = toaGraph(vertices = "dallaspolice_officer_vertices",
                          edgeAttrnames = c("weight"))
 ```
 Next, we answer the questions above about this graph. To run examples in R you will need to install **toaster** and also use functions from the packages **network** and **GGally** (installed as dependencies with **toaster**).
+
+### How does Dallas police officer graph look?
+This usually doesn't target any concrete problems but offers the comfort and guidance with bird's-eye view of the network:
+```r
+netPoliceUn = computeGraph(conn, policeGraphUn)
+
+GGally::ggnet2(netPoliceUn, node.label="vertex.names", node.size="offense_count", 
+               legend.position="none", label.size=3)
+
+# or without creating a network object
+showGraph(conn, policeGraphUn, node.label="vertex.names", node.size="offense_count",
+          legend.position="none", label.size=3)
+```
+![Dallas police officer graph overall view](../wiki/images/Dallas-police-all-graph.png)
 
 ### What is the average shortest path for police graph and how the shortest path values are distributed?
 This is famous [Six degree of separation](https://en.wikipedia.org/wiki/Six_degrees_of_separation) concept (or [Six Degree of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon)) that introduces [Small World](https://en.wikipedia.org/wiki/Small-world_experiment) graphs in social networks. _computeGraphHistogram_ computes distributions over graph metrics, in particular, for the shortest paths calculated between all connected vertices. Then function createHistogram shows that police graph is indeed a small world network:
