@@ -66,7 +66,7 @@ showGraph(conn, policeGraphUn, node.label="vertex.names", node.size="offense_cou
 ![Dallas police officer graph overall view](../wiki/images/Dallas-police-all-graph.png)
 
 ### What is the average shortest path for police graph and how the shortest path values are distributed?
-This is famous [Six degree of separation](https://en.wikipedia.org/wiki/Six_degrees_of_separation) concept (or [Six Degree of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon)) that introduces [Small World](https://en.wikipedia.org/wiki/Small-world_experiment) graphs in social networks. _computeGraphHistogram_ computes distributions over graph metrics, in particular, for the shortest paths calculated between all connected vertices. Then function createHistogram shows that police graph is indeed a small world network:
+This is famous [Six degree of separation](https://en.wikipedia.org/wiki/Six_degrees_of_separation) concept (or [Six Degree of Kevin Bacon](https://en.wikipedia.org/wiki/Six_Degrees_of_Kevin_Bacon)) that introduces [Small World](https://en.wikipedia.org/wiki/Small-world_experiment) graphs in social networks. _computeGraphHistogram_ computes distributions over graph metrics, in particular, for the shortest paths calculated between all connected vertices. Then function _createHistogram_ shows that police graph is indeed a small world network:
 ```r
 hshortestpathPolice = computeGraphHistogram(conn, policeGraphUn, type='shortestpath',
                                 numbins = 10)
@@ -132,3 +132,23 @@ GGally::ggnet2(subGraphOfficerLetters, node.label="vertex.names", label.size=3,
 ```
 
 ![officers with letter subgraph](../wiki/images/officers-with-letter-subgraph.png)
+
+### Conclusion
+While Aster offers advanced graph functions the **toaster**'s approach targets higher level tasks and problems based on graphs. It doesn't intended to replace or encapsulate all of Aster functionality but to provide effective ways to visualize and analyze graph data in R while being powered by Aster in-database performance. For example, **toaster** functions serve as a graph query interface to Aster database among other applications. You can find more examples on using toaster graph functions on [Rpubs](http://rpubs.com/grigory/graphs). We appreciate any feedback or suggestions on where to take **toaster** functions next.
+
+### Appendix
+Function to plot top vertices by metric:
+```r
+createTopMetricPlot <- function(data, metric, xlab='Officer', ylab='Degree', title) {
+  p = ggplot(data) +
+    geom_bar(aes_string("key", metric, fill="key"), stat='identity') +
+    labs(x=xlab,y=ylab,title=title) +
+    ggthemes::theme_tufte() + 
+    theme(legend.position='none', 
+          axis.text.x = element_text(size=16, angle = 315, vjust = 1), 
+          plot.title = element_text(size=20),
+          axis.ticks = element_blank())
+  
+  return(p)
+}
+```
