@@ -26,7 +26,7 @@ In R to use the package functions without name prefix like *toaster::* first run
     library(toaster)
 
 ## ODBC Driver
-[[ODBC Driver and DNS]]
+[[ODBC Driver and DSN]]
 
 ## Demo and Examples of using toaster
 [[Demo data sets to run examples|Demo and Examples]]
