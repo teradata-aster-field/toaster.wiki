@@ -41,6 +41,8 @@ In R to use the package functions without name prefix like *toaster::* first run
 
 [Aster Graphs with toaster](http://rpubs.com/grigory/graphs)
 
+[Scripting Jobs in R to Run in Parallel on Aster](http://rpubs.com/grigory/parallelAsterWithR)
+
 ## R Packages for Aster
 Teradata offers official package [**TeradataAsterR**](http://www.teradata.com/Teradata-Aster-R/) that works with Aster. The goals and philosophy behind it and **toaster** are different and in many ways are complimentary. 
 
