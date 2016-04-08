@@ -35,6 +35,8 @@ In R to use the package functions without name prefix like *toaster::* first run
 
 [[Fast Track to Aster Graph Database with R and toaster|Fast Track to Aster Graphs]]
 
+[[Scripting Parallel Jobs on Aster in R|Scripting Parallel Jobs on Aster in R]]
+
 ### RPubs
 
 [K-means with toaster](http://rpubs.com/grigory/toaster-kmeans)
