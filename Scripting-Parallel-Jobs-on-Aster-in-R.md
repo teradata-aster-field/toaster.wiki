@@ -101,6 +101,10 @@ Comparing with *foreach %do%* earlier notice extra handling for ODBC connection 
 
 ### Elapsed Time
 
-Lastly, let's see if the whole thing was worth the effort. Chart below contains elapsed times (in seconds) for all 3 types of loops: **for** loop in R, *foreach %do%* (sequential), and foreach *%dopar%* (parallel):
+The whole thing was worth the effort as seen from the charts below. The elapsed time (in seconds) for all 3 types of loops: **for** loop in R, *foreach %do%* (sequential), and foreach *%dopar%* (parallel):
 
 ![Dallas permits K-fold CV Loop Times](../wiki/images/parallel-aster-jobs-loop-times.png)
+
+And the elapsed time when using 2, 4, 6, and 8 core backends in R:
+
+![Dallas permits K-fold CV Loop Times](../wiki/images/parallel-aster-jobs-cores-times.png)
