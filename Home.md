@@ -3,7 +3,7 @@
 [![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/toaster)](http://cran.r-project.org/package=toaster)
 ![toAster icon|thumbnail](wiki/images/toaster-icon-by-Madison-Clarke-compact.jpg)
 
-**toaster** aims at combining power of [Aster parallel and distributed database and analytical engine](http://www.teradata.com/Teradata-Aster/overview/) with versatility of R. **toaster** functions accomplish this in 2 steps:
+**toaster** aims at combining powers of [Aster parallel and distributed database](http://www.teradata.com/Teradata-Aster/overview/), its [analytical engines](http://www.teradata.com/products-and-services/analytics-from-aster-overview) with versatility of R. **toaster** functions accomplish this in 2 steps:
   1. compute results in Aster database
   2. use results to analyze and create visualizations in R
 
@@ -44,29 +44,21 @@ conn = odbcDriverConnect(connection="driver={Aster ODBC Driver};server=xx.xx.xx.
 Either method creates valid ODBC connection object:
 ```r
 odbcGetInfo(conn)
-```
->  RODBC Connection 1
-
->  Details:
-
->    case=nochange
-
->    DRIVER={Aster ODBC Driver}
-
->    DATABASE=beehive
-
->    PORT=2406
-
->    PWD=******
-
->    SERVER=xx.xx.xx.xx
-
->    UID=beehive
+#> RODBC Connection 1
+#> Details:
+#>   case=nochange
+#>   DRIVER={Aster ODBC Driver}
+#>   DATABASE=beehive
+#>   PORT=2406
+#>   PWD=******
+#>   SERVER=xx.xx.xx.xx
+#>   UID=beehive
 
 ### Demo datasets to run examples
 [[Demo data sets to run examples|Demo and Examples]]
 
 ### Getting started with **toaster**
+[[Intro to toaster with examples|toaster Intro]]
 
 ## In-Depth Topics with toaster 
 [[K-means with Aster and toaster|K-means examples]]
