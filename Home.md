@@ -31,6 +31,30 @@ library(toaster)
 ### ODBC Driver
 [[ODBC Driver and DSN]]
 
+**toaster** depends on package **RODBC** to connect to Aster. It uses its connection object:
+```r
+dsn = "MyAsterDbDSN"
+conn = odbcConnect(dsn)
+```
+Or connect without defining an ODBC data source (Aster ODBC driver must still be installed):
+```r
+conn = odbcDriverConnect(connection="driver={Aster ODBC Driver};server=xx.xx.xx.xx;port=2406;database=beehive;uid=beehive;pwd=beehive",
+                         interpretDot=TRUE)
+```
+Either method creates valid ODBC connection object:
+```r
+odbcGetInfo(conn)
+```
+> RODBC Connection 1
+> Details:
+>   case=nochange
+>   DRIVER={Aster ODBC Driver}
+>   DATABASE=beehive
+>   PORT=2406
+>   PWD=******
+>   SERVER=xx.xx.xx.xx
+>   UID=beehive
+
 ### Demo datasets to run examples
 [[Demo data sets to run examples|Demo and Examples]]
 
