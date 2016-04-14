@@ -31,28 +31,28 @@ Note, that *aggregates* is optional and is not part of the k-means model definit
 Result object `km.demo` is compatible with `stats::kmeans` that returns an object of class `kmeans`:
 
 ```
-> km.demo
+km.demo
+#> K-means clustering with 3 clusters of sizes 2348, 8052, 2668
+#>
+#> Cluster means:
+#>           ab          g          h          r
+#> 0  1.8057101  1.7576785  1.8259377  1.8176750
+#> 1 -0.6810139 -0.6025208 -0.6645518 -0.6415132
+#> 2  0.4344707  0.6312995  0.3669389  0.3050790
+#>
+#> Clustering vector:
+#> integer(0)
+#>
+#> Within cluster sum of squares by cluster:
+#> [1] 2194.507 1858.506 1774.247
+#>  (between_SS / total_SS =  89.4 %)
+#>
+#> Available components:
+#>
+#>  [1] "cluster"           "centers"           "totss"             "withinss"          "tot.withinss"      "betweenss"       "size"             
+#>  [8] "iter"              "ifault"            "scale"             "aggregates"        "tableName"         "columns"           "scaledTableName"  
+#> [15] "centroidTableName" "id"                "idAlias"           "whereClause"       "time"     
 ```
-> K-means clustering with 3 clusters of sizes 2348, 8052, 2668
->
-> Cluster means:
->           ab          g          h          r
-> 0  1.8057101  1.7576785  1.8259377  1.8176750
-> 1 -0.6810139 -0.6025208 -0.6645518 -0.6415132
-> 2  0.4344707  0.6312995  0.3669389  0.3050790
->
-> Clustering vector:
-> integer(0)
->
-> Within cluster sum of squares by cluster:
-> [1] 2194.507 1858.506 1774.247
->  (between_SS / total_SS =  89.4 %)
->
-> Available components:
->
->  [1] "cluster"           "centers"           "totss"             "withinss"          "tot.withinss"      "betweenss"       "size"             
->  [8] "iter"              "ifault"            "scale"             "aggregates"        "tableName"         "columns"           "scaledTableName"  
-> [15] "centroidTableName" "id"                "idAlias"           "whereClause"       "time"     
 
 `computeKmeans` result actually carries more elements being of class `toakmeans`:
 ```
