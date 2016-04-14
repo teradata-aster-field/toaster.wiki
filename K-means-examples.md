@@ -30,7 +30,7 @@ Note, that *aggregates* is optional and is not part of the k-means model definit
 ### k-means Function Result
 Result object `km.demo` is compatible with `stats::kmeans` that returns an object of class `kmeans`:
 
-```
+```r
 km.demo
 #> K-means clustering with 3 clusters of sizes 2348, 8052, 2668
 #>
@@ -55,46 +55,46 @@ km.demo
 ```
 
 `computeKmeans` result actually carries more elements being of class `toakmeans`:
-```
+```r
 > str(km.demo)
+#> List of 19
+#>
+#>  $ cluster          : int(0) 
+#>  $ centers          : num [1:3, 1:4] 1.806 -0.681 0.434 1.758 -0.603 ...
+#>   ..- attr(*, "dimnames")=List of 2
+#>   .. ..$ : chr [1:3] "0" "1" "2"
+#>   .. ..$ : chr [1:4] "ab" "g" "h" "r"
+#>  $ totss            : int 54940
+#>  $ withinss         : num [1:3] 2195 1859 1774
+#>  $ tot.withinss     : num 5827
+#>  $ betweenss        : num 49113
+#>  $ size             : int [1:3] 2348 8052 2668
+#>  $ iter             : int 10
+#>  $ ifault           : num 0
+#>  $ scale            : logi TRUE
+#>  $ aggregates       :'data.frame':	3 obs. of  10 variables:
+#>   ..$ clusterid: int [1:3] 0 1 2
+#>   ..$ cnt      : int [1:3] 2348 8052 2668
+#>   ..$ avg_g    : num [1:3] 141.3 26.1 86.9
+#>   ..$ avg_r    : num [1:3] 76.1 3.3 31.6
+#>   ..$ avg_h    : num [1:3] 144.3 6.9 64.4
+#>   ..$ avg_ab   : num [1:3] 517.5 33.8 252.9
+#>   ..$ ba       : num [1:3] 0.278 0.149 0.254
+#>   ..$ slg      : num [1:3] 0.452 0.21 0.393
+#>   ..$ ta       : num [1:3] 0.77 0.369 0.653
+#>   ..$ withinss : num [1:3] 2195 1859 1774
+#>  $ tableName        : chr "batting_enh"
+#>  $ columns          : chr [1:4] "ab" "g" "h" "r"
+#>  $ scaledTableName  : chr "public.kmeans_demo_scaled"
+#>  $ centroidTableName: chr "public.kmeans_demo_centroids"
+#>  $ id               : chr "playerid || '-' || teamid || '-' || yearid"
+#>  $ idAlias          : chr "playerid_teamid_yearid"
+#>  $ whereClause      : chr " WHERE yearid > 2000  "
+#>  $ time             :Class 'proc_time'  Named num [1:5] 0.11 0.03 68.98 NA NA
+#>
+#>   .. ..- attr(*, "names")= chr [1:5] "user.self" "sys.self" "elapsed" "user.child" ...
+#>  - attr(*, "class")= chr [1:2] "toakmeans" "kmeans"        
 ```
-> List of 19
->
->  $ cluster          : int(0) 
->  $ centers          : num [1:3, 1:4] 1.806 -0.681 0.434 1.758 -0.603 ...
->   ..- attr(*, "dimnames")=List of 2
->   .. ..$ : chr [1:3] "0" "1" "2"
->   .. ..$ : chr [1:4] "ab" "g" "h" "r"
->  $ totss            : int 54940
->  $ withinss         : num [1:3] 2195 1859 1774
->  $ tot.withinss     : num 5827
->  $ betweenss        : num 49113
->  $ size             : int [1:3] 2348 8052 2668
->  $ iter             : int 10
->  $ ifault           : num 0
->  $ scale            : logi TRUE
->  $ aggregates       :'data.frame':	3 obs. of  10 variables:
->   ..$ clusterid: int [1:3] 0 1 2
->   ..$ cnt      : int [1:3] 2348 8052 2668
->   ..$ avg_g    : num [1:3] 141.3 26.1 86.9
->   ..$ avg_r    : num [1:3] 76.1 3.3 31.6
->   ..$ avg_h    : num [1:3] 144.3 6.9 64.4
->   ..$ avg_ab   : num [1:3] 517.5 33.8 252.9
->   ..$ ba       : num [1:3] 0.278 0.149 0.254
->   ..$ slg      : num [1:3] 0.452 0.21 0.393
->   ..$ ta       : num [1:3] 0.77 0.369 0.653
->   ..$ withinss : num [1:3] 2195 1859 1774
->  $ tableName        : chr "batting_enh"
->  $ columns          : chr [1:4] "ab" "g" "h" "r"
->  $ scaledTableName  : chr "public.kmeans_demo_scaled"
->  $ centroidTableName: chr "public.kmeans_demo_centroids"
->  $ id               : chr "playerid || '-' || teamid || '-' || yearid"
->  $ idAlias          : chr "playerid_teamid_yearid"
->  $ whereClause      : chr " WHERE yearid > 2000  "
->  $ time             :Class 'proc_time'  Named num [1:5] 0.11 0.03 68.98 NA NA
->
->   .. ..- attr(*, "names")= chr [1:5] "user.self" "sys.self" "elapsed" "user.child" ...
->  - attr(*, "class")= chr [1:2] "toakmeans" "kmeans"        
 
 ## k-means Visualizations
 ### Visualize k-means cluster centroids
