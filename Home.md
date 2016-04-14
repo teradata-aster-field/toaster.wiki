@@ -53,6 +53,7 @@ odbcGetInfo(conn)
 #>   PWD=******
 #>   SERVER=xx.xx.xx.xx
 #>   UID=beehive
+```
 
 ### Demo datasets to run examples
 [[Demo data sets to run examples|Demo and Examples]]
