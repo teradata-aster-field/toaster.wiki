@@ -8,29 +8,35 @@
   2. use results to analyze and create visualizations in R
 
 ## Getting Started
+### Install from CRAN
 The latest released version of **toaster** is available from CRAN [here](https://cran.r-project.org/web/packages/toaster/index.html). Install this version in R with:
+```r
+install.packages("toaster")
+```
+### Install from GitHub
+For the latest development version from GitHub repository use commands:
+```r
+## install devtools, if you don’t already have the package
+install.packages(‘devtools’)
 
-    install.packages("toaster")
-
-For the latest version of the package from its github repository use commands:
-
-    ## install devtools, if you don’t already have the package
-    install.packages(‘devtools’)
-
-    ## install toaster from github
-    install_github(‘teradata-aster-field/toaster’)
-
+## install toaster from github
+install_github(‘teradata-aster-field/toaster’)
+```
+### Using package
 In R to use the package functions without name prefix like *toaster::* first run command
-
-    ## load the namespace of toaster and attach it on the search list
-    library(toaster)
-
-## ODBC Driver
+```r
+## load the namespace of toaster and attach it on the search list
+library(toaster)
+```
+### ODBC Driver
 [[ODBC Driver and DSN]]
 
-## Demo and Examples of using toaster
+### Demo datasets to run examples
 [[Demo data sets to run examples|Demo and Examples]]
 
+### Getting started with **toaster**
+
+## In-Depth Topics with toaster 
 [[K-means with Aster and toaster|K-means examples]]
 
 [[Fast Track to Aster Graph Database with R and toaster|Fast Track to Aster Graphs]]
