@@ -45,15 +45,23 @@ Either method creates valid ODBC connection object:
 ```r
 odbcGetInfo(conn)
 ```
-> RODBC Connection 1
-> Details:
->   case=nochange
->   DRIVER={Aster ODBC Driver}
->   DATABASE=beehive
->   PORT=2406
->   PWD=******
->   SERVER=xx.xx.xx.xx
->   UID=beehive
+>  RODBC Connection 1
+
+>  Details:
+
+>    case=nochange
+
+>    DRIVER={Aster ODBC Driver}
+
+>    DATABASE=beehive
+
+>    PORT=2406
+
+>    PWD=******
+
+>    SERVER=xx.xx.xx.xx
+
+>    UID=beehive
 
 ### Demo datasets to run examples
 [[Demo data sets to run examples|Demo and Examples]]
