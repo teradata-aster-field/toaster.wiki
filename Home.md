@@ -89,6 +89,7 @@ Lastly, picture below illustrates some of the points and, of course, it’s neit
 ![R Packages for Aster|thumbnail](wiki/images/toaster-vs-TeradataAsterR.png)
 
 ## Developer Resources
-[[How to contribute to toaster and developer resources|Developer Resources]]
+[[How to contribute to toaster and other developer resources|Developer Resources]]
+
 ----
 <sub>toAster icon is courtesy of Madison Clarke</sub>
