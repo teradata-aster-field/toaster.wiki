@@ -89,20 +89,6 @@ Lastly, picture below illustrates some of the points and, of course, it’s neit
 ![R Packages for Aster|thumbnail](wiki/images/toaster-vs-TeradataAsterR.png)
 
 ## Developer Resources
-### Git Branching Model
-This project follows this development model of Git branching 
-![branching model|thumbnail](http://nvie.com/img/git-model@2x.png)
-that you can find in details [here](http://nvie.com/posts/a-successful-git-branching-model/).
-
-This means that `master` branch always contains latest released version of **toaster**. New feature work belong to dedicated feature branch (one branch per feature) created off the `develop` branch. Please use Pull Request on feature branch to merge it into `develop` branch.
-
-### Coding Style
-We follow [Google's R Style Guide](https://google.github.io/styleguide/Rguide.xml) with exception of assignment operator - **toaster** prefers using of `=` instead of `<-` for variable assignment but keeps `<-` in function name assignment. One useful discussion with more links is [here](https://csgillespie.wordpress.com/2010/11/16/assignment-operators-in-r-vs/).
-
-### Source Code Files
-Every `compute` function belongs to its own file. Sometimes such file contains a family of closely related `compute` functions (e.g. `computeTfIdf.R`). `create` (plotting) functions are placed together into files with many related functions. So far, there are 2 files `plotting.R` and `plottingKmeans.R`.
-
-### Writing Tests
-[[Testing Guidelines and Examples]]
+[[How to contribute to toaster and developer resources|Developer Resources]]
 ----
 <sub>toAster icon is courtesy of Madison Clarke</sub>
