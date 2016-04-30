@@ -70,6 +70,8 @@ odbcGetInfo(conn)
 
 ### RPubs
 
+[Intro to **toaster**](http://rpubs.com/grigory/introtoaster) (work in progress)
+
 [K-means with toaster](http://rpubs.com/grigory/toaster-kmeans)
 
 [Aster Graphs with toaster](http://rpubs.com/grigory/graphs)
