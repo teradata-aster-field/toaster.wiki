@@ -20,3 +20,30 @@ To run Dallas examples please download zip [here](https://raw.githubusercontent.
     load_dallas_data.sh -h your_host_name -p port -d your_db_name -U username -w password
 
 Now you can run examples in [toaster_demo.R](https://raw.githubusercontent.com/wiki/teradata-aster-field/toaster/downloads/toaster_demo.R)
+
+Dallas Open Data consists of two independent subsets:
+ 1. Building Inspection Permits (*Building_Inspection_Master_Permits.csv*)
+ 2. Police Reports (*Police_Bulk_Data.csv* and *Bulk_Police_Narrative.csv*)
+
+#### Building Inspection Permits
+This is a table that contains Dallas building permits from January 2, 2012 to May 31, 2014 - 91,683 in total.
+Each permit record contains:
+ - Permit No (unique id)
+ - Permit Type 
+ - Issued (date)
+ - Mapsco code
+ - Contractor (text field with name, address, etc.)
+ - Value (US$)
+ - Area code
+ - Work Description (text)
+ - Land Use
+ - Address
+ - Geo Location
+ - Zip code
+
+Permit records are recommended for analysis types:
+ - geo analytics
+ - clustering
+ - text analytics
+ - exploratory analysis
+ - trend and time series analysis
