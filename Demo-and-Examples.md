@@ -26,8 +26,7 @@ Dallas Open Data consists of two independent subsets:
  2. Police Reports (*Police_Bulk_Data.csv* and *Bulk_Police_Narrative.csv*)
 
 #### Building Inspection Permits
-This is a table that contains Dallas building permits from January 2, 2012 to May 31, 2014 - 91,683 in total.
-Each permit record contains:
+Dallas building permits are stored in single table *Building_Inspection_Master_Permits.csv* spanning time period from January 2, 2012 to May 31, 2014 - 91,682 permits in total. Each permit record contains:
  - Permit No (unique id)
  - Permit Type 
  - Issued (date)
@@ -41,9 +40,60 @@ Each permit record contains:
  - Geo Location
  - Zip code
 
-Permit records are recommended for analysis types:
+##### Type of Analysis
+Building permit data are recommended for the following types of analysis (non-exhaustive list):
  - geo analytics
  - clustering
  - text analytics
  - exploratory analysis
  - trend and time series analysis
+ - financial analytics
+
+#### Police Reports
+Dallas police reports are comprised of two files:
+ - *Police_Bulk_Data.csv*: main table with each record containing a police report
+ - *Bulk_Police_Narrative.csv*: supplementing table with written narratives for the reports
+
+##### Police_Bulk_Data Table
+This is a wide table where each record is a unique police report (81,018 reports in total) with the following attributes:
+ - *offenseservicenumber*: unique identifier
+ - *offensedate*: date of offense report
+ - *offensereporteddate*: date when offense reported
+ - *offensedescription*: non-codified description of offense
+ - *offensestarttime* and *offensestoptime*: offense start and end times
+ - *offensetimedispatched*: offense dispatch time
+ - *offensebeat*: offense location code
+ - *offensereportingarea*: reporting area of offense
+ - *offensename*: name of the offender
+ - *offenserace*: race of the offender
+ - *offensegender*: gender of the offender
+ - *offenseage*: age of the offender
+ - *offenseblock*: street block of the offense
+ - *offensedirection*: street direction
+ - *offensestreet*: street name
+ - *offenseapartment*: apartment number
+ - *offensecity*: city
+ - *offensezip*: zipcode of the offense
+ - *offensebusinessblock*, *offensebusinessdirection*, *offensebusinessstreet*, *offensebusinesscity*: steet information for businesses
+ - *offensepropertyattackcode*: ?
+ - *offensepremises*: type (with code sometimes) of premises of the offense
+ - *offensemethodofoffense*: method of offense (text)
+ - *offenseweather*: how weather was
+ - *offensefamilyviolence*: Y or N if family violence qualified
+ - *offensegangacitivty*: Y or N if gang activity qualified
+ - *offensereportofficerbadge1*: 1st reporting officer
+ - *offensereportingofficerbadge2*: 2nd reporting officer (if any)
+ - *offensestatus*: status of report
+
+##### Police Narrative Table
+This table compliments main police report table above with text narrative for some of the reports:
+ - *offenseservicenumber*: unique identifier of the offense to join police tables together;
+ - *offensenarrative*: reporting police officer written text that describe the report
+
+##### Types of Analysis
+Dallas police reports data are recommended for the following types of analysis (non-exhaustive list):
+ - text analytics
+ - clustering
+ - exploratory analysis
+ - trend and time series analysis
+ - predictive modeling
